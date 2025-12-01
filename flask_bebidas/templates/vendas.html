@@ -2,14 +2,28 @@
 {% block content %}
 <h2>Registrar Venda</h2>
 <form method="post">
-  <input name="cliente" class="form-control mb-3" placeholder="Nome do cliente">
+  <input name="cliente" class="form-control mb-3" placeholder="Nome do cliente" required>
   <h5>Selecione as bebidas:</h5>
   {% for b in bebidas %}
-    <div class="form-check">
-      <input class="form-check-input" type="checkbox" name="bebidas" value="{{ loop.index0 }}">
-      <label class="form-check-label">{{ b.get_nome() }} - R$ {{ b.preco }}</label>
+    <div class="form-check" >
+      <input id="bebida-{{ loop.index0 }}" class="form-check-input venda-checkbox" type="checkbox" name="bebidas" value="{{ loop.index0 }}">
+      <label class="form-check-label" for="bebida-{{ loop.index0 }}">{{ b.get_nome() }} - R$ {{ b.preco }}</label>
     </div>
   {% endfor %}
-  <button class="btn btn-success mt-3">Registrar</button>
+  <button id="registrar-btn" class="btn btn-success mt-3">Registrar</button>
 </form>
+<script>
+  // Validação no frontend: pelo menos uma bebida deve ser selecionada
+  const registrarBtn = document.getElementById('registrar-btn');
+  const checkboxes = document.querySelectorAll('.venda-checkbox');
+  const form = registrarBtn.closest('form');
+
+  form.addEventListener('submit', function(e) {
+    const anyChecked = Array.from(checkboxes).some(c => c.checked);
+    if (!anyChecked) {
+      e.preventDefault();
+      alert('Selecione ao menos uma bebida para registrar a venda.');
+    }
+  });
+</script>
 {% endblock %}

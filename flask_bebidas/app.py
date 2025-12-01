@@ -161,6 +161,11 @@ def registrar_venda():
         nome_cliente = request.form['cliente']
         indices = request.form.getlist('bebidas')
 
+        # Validação: pelo menos uma bebida deve ser selecionada
+        if not indices:
+            flash("Selecione ao menos uma bebida para registrar a venda.", "warning")
+            return redirect(url_for('registrar_venda'))
+
         cliente = encontrar_cliente(nome_cliente)
         if not cliente:
             cliente = Cliente(nome_cliente)
