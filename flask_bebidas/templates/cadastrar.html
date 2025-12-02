@@ -1,15 +1,28 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Cadastrar Bebida</h2>
-<form method="post">
-  <input name="nome" class="form-control mb-2" placeholder="Nome" required>
-  <input name="preco" type="number" step="0.01" min="0" class="form-control mb-2" placeholder="Preço" required>
-  <select name="categoria" class="form-select mb-2">
-    {% for c in categorias %}<option>{{ c }}</option>{% endfor %}
-  </select>
-  <input name="volume" type="number" min="0" class="form-control mb-2" placeholder="Volume (ml)" required>
-  <label><input type="checkbox" name="alcoolica" value="s"> É alcoólica?</label>
-  <input name="teor" type="number" step="0.1" min="0" max="100" class="form-control mb-2" placeholder="Teor alcoólico (%)"">
-  <button class="btn btn-success">Cadastrar</button>
-</form>
+<div class="container" style="max-width: 500px; margin-top: 40px;">
+  <h2 class="text-center mb-4">Cadastrar Bebida</h2>
+  <form method="post">
+    <input name="nome" class="form-control mb-2" placeholder="Nome" required>
+    <input name="preco" type="number" step="0.01" min="0" class="form-control mb-2" placeholder="Preço" required>
+    <select name="categoria" class="form-select mb-2">
+      {% for c in categorias %}<option>{{ c }}</option>{% endfor %}
+    </select>
+    <input name="volume" type="number" min="0" class="form-control mb-2" placeholder="Volume (ml)" required>
+    <div class="form-check mb-2">
+      <input type="checkbox" id="alcoolica" name="alcoolica" value="s" class="form-check-input">
+      <label class="form-check-label" for="alcoolica">É alcoólica?</label>
+    </div>
+    <input id="teor-input" name="teor" type="number" step="0.1" min="0" max="100" class="form-control mb-2" placeholder="Teor alcoólico (%)" style="display: none;">
+    <button class="btn btn-success w-100">Cadastrar</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('alcoolica').addEventListener('change', function() {
+    const teorInput = document.getElementById('teor-input');
+    teorInput.style.display = this.checked ? 'block' : 'none';
+    if (!this.checked) teorInput.value = '';
+  });
+</script>
 {% endblock %}

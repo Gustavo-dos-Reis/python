@@ -1,8 +1,16 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Lista de Bebidas</h2>
-<table class="table">
-  <tr><th>#</th><th>Nome</th><th>Preço</th><th>Categoria</th><th>Ações</th></tr>
+<div class="container">
+  <h2 class="text-center mb-4">Lista de Bebidas</h2>
+  <div class="table-responsive">
+    <table class="table table-hover table-striped">
+  <tr>
+    <th style="width: 5%;">#</th>
+    <th style="width: 35%;">Nome</th>
+    <th style="width: 20%;">Preço</th>
+    <th style="width: 20%;">Categoria</th>
+    <th style="width: 20%;">Ações</th>
+  </tr>
   {% for b in bebidas %}
   <tr>
     <td>{{ loop.index0 }}</td>
@@ -10,12 +18,16 @@
     <td>R$ {{ b.preco }}</td>
     <td>{{ b.get_categoria() }}</td>
     <td>
-      <a href="{{ url_for('editar_bebida', indice=loop.index0) }}" class="btn btn-sm btn-primary">Editar</a>
-      <form method="post" action="{{ url_for('excluir_bebida', indice=loop.index0) }}" style="display:inline">
-        <button class="btn btn-sm btn-danger">Excluir</button>
-      </form>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('editar_bebida', indice=loop.index0) }}" class="btn btn-sm btn-primary">Editar</a>
+        <form method="post" action="{{ url_for('excluir_bebida', indice=loop.index0) }}">
+          <button class="btn btn-sm btn-danger">Excluir</button>
+        </form>
+      </div>
     </td>
   </tr>
   {% endfor %}
 </table>
+  </div>
+</div>
 {% endblock %}

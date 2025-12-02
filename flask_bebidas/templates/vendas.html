@@ -1,17 +1,22 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Registrar Venda</h2>
-<form method="post">
-  <input name="cliente" class="form-control mb-3" placeholder="Nome do cliente" required>
-  <h5>Selecione as bebidas:</h5>
-  {% for b in bebidas %}
-    <div class="form-check" >
-      <input id="bebida-{{ loop.index0 }}" class="form-check-input venda-checkbox" type="checkbox" name="bebidas" value="{{ loop.index0 }}">
-      <label class="form-check-label" for="bebida-{{ loop.index0 }}">{{ b.get_nome() }} - R$ {{ b.preco }}</label>
+<div class="container" style="max-width: 500px; margin-top: 40px;">
+  <h2 class="text-center mb-4">Registrar Venda</h2>
+  <form method="post">
+    <input name="cliente" class="form-control mb-3" placeholder="Nome do cliente" required>
+    <h5 class="text-center mb-3">Selecione as bebidas:</h5>
+    <div class="border rounded p-3 mb-3" style="max-height: 300px; overflow-y: auto;">
+      {% for b in bebidas %}
+        <div class="form-check mb-2">
+          <input id="bebida-{{ loop.index0 }}" class="form-check-input venda-checkbox" type="checkbox" name="bebidas" value="{{ loop.index0 }}">
+          <label class="form-check-label" for="bebida-{{ loop.index0 }}">{{ b.get_nome() }} - R$ {{ b.preco }}</label>
+        </div>
+      {% endfor %}
     </div>
-  {% endfor %}
-  <button id="registrar-btn" class="btn btn-success mt-3">Registrar</button>
-</form>
+    <button id="registrar-btn" class="btn btn-success w-100">Registrar</button>
+  </form>
+</div>
+
 <script>
   // Validação no frontend: pelo menos uma bebida deve ser selecionada
   const registrarBtn = document.getElementById('registrar-btn');
